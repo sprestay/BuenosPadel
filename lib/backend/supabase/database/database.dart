@@ -1,0 +1,38 @@
+export '../../../flutter_flow/lat_lng.dart';
+export 'package:supabase_flutter/supabase_flutter.dart' hide Provider;
+
+export '../supabase.dart';
+export 'row.dart';
+export 'table.dart';
+
+export 'tables/abonement.dart';
+export 'tables/banners.dart';
+export 'tables/game_invites.dart';
+export 'tables/tournaments.dart';
+export 'tables/court_reserves.dart';
+export 'tables/court.dart';
+export 'tables/chats.dart';
+export 'tables/scans.dart';
+export 'tables/goods.dart';
+export 'tables/game_canceled.dart';
+export 'tables/activity.dart';
+export 'tables/employees.dart';
+export 'tables/admins.dart';
+export 'tables/chat_user.dart';
+export 'tables/ping.dart';
+export 'tables/tournament_requests.dart';
+export 'tables/trainer_blocks.dart';
+export 'tables/purchases.dart';
+export 'tables/unread_messages.dart';
+export 'tables/game_player.dart';
+export 'tables/clubs.dart';
+export 'tables/messages.dart';
+export 'tables/blocked_users.dart';
+export 'tables/comments.dart';
+export 'tables/merch.dart';
+export 'tables/games.dart';
+export 'tables/tournament_players.dart';
+export 'tables/request_answer.dart';
+export 'tables/inventory.dart';
+export 'tables/users.dart';
+export 'tables/game_requests.dart';
