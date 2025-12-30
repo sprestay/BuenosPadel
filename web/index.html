@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    Alternatively, build your application passing the --base-href parameter
+    specifying the new root path of your web app.
+
+    Fore more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Buenos Padel">
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+  // === Initialization ===
+  window.Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+  Telegram.WebApp.disableVerticalSwipes();
+  setTimeout(()=>Telegram.WebApp.expand(),300);
+
+  // === InitData ===
+  let initData = window.Telegram.WebApp.initData;
+  if (!initData || initData.length === 0) {
+    initData = JSON.stringify(window.Telegram.WebApp.initDataUnsafe);
+  }
+  console.log("InitData:", initData);
+
+  // === Back button ===
+  setTimeout(() => {
+    const noBackButtonPages = [
+      "homePage","courtReserved","gameCreated","qrCodeScanner",
+      "isTrainerHomePage","createGameFirst","createGameSecond",
+      "createGameThird","createGameFourth","reserveCourtFirst",
+      "reserveCourtSecond","reserveCourtThird"
+    ];
+
+    Telegram.WebApp.BackButton.onClick(() => window.history.back());
+
+    function updateBackButton() {
+      const hash = (location.hash || "").toLowerCase();
+      const path = (location.pathname || "/").toLowerCase();
+      const hide = noBackButtonPages.some(page =>
+        hash.includes(page.toLowerCase()) || path.includes(page.toLowerCase())
+      );
+
+      hide ? Telegram.WebApp.BackButton.hide() : Telegram.WebApp.BackButton.show();
+    }
+
+    updateBackButton();
+    setTimeout(updateBackButton, 100);
+
+    window.addEventListener("hashchange", updateBackButton);
+    window.addEventListener("popstate", updateBackButton);
+
+    const push = history.pushState;
+    history.pushState = function() {
+      push.apply(history, arguments);
+      updateBackButton();
+    };
+    const replace = history.replaceState;
+    history.replaceState = function() {
+      replace.apply(history, arguments);
+      updateBackButton();
+    };
+  }, 50);
+</script>
+
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+<script>
+  window.addEventListener('load', function() {
+    if (window.Telegram && Telegram.WebApp) {
+      Telegram.WebApp.onEvent('content_safe_area_changed', area =>
+        window.dispatchEvent(new CustomEvent('telegramSafeAreaChanged', {detail: area}))
+      );
+
+      const area = Telegram.WebApp.contentSafeArea || {top: 0, bottom: 0};
+      window.dispatchEvent(new CustomEvent('telegramSafeAreaChanged', {detail: area}));
+    }
+  });
+</script>
+
+
+  <meta name="robots" content="noindex" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Open Graph & SEO tags -->
+  <meta property="og:title" content="Buenos Padel" />
+  <meta property="og:description" content="Built with FlutterFlow." />
+  <meta property="og:image" content="https://storage.googleapis.com/flutterflow-prod-hosting/og_splash_gradient.png" /> 
+  <meta name="twitter:title" content="Buenos Padel" />
+  <meta name="twitter:description" content="Built with FlutterFlow." />
+  <meta name="twitter:image" content="https://storage.googleapis.com/flutterflow-prod-hosting/og_splash_gradient.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title> Buenos Padel </title>
+  <meta name="description" content="Built with FlutterFlow." />
+    
+
+  <!-- Status Bar color in Safari browser (iOS) and PWA -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="#f1f4f8">
+
+  <link rel="manifest" href="manifest.json">
+  
+</head>
+<body>
+  
+  
+  
+  
+  
+  <script>
+    {{flutter_bootstrap_js}}
+  </script>
+</body>
+</html>
